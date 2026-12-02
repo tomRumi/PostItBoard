@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import type { RetroView, ServerMessage } from '../../shared/types';
 
 export function userId(): string {
-  const KEY = 'postitonline.userId';
+  const KEY = 'postitboard.userId';
   try {
     let id = localStorage.getItem(KEY);
     if (!id) { id = crypto.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(KEY, id); }

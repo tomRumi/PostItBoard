@@ -72,7 +72,7 @@ test('timer and lock', async ({ page }) => {
   await expect(page.getByTitle(/Click to change/)).toHaveText('0:00', { timeout: 5000 });
   await page.getByRole('button', { name: /Options/ }).click();
   page.once('dialog', (d) => d.accept());
-  await page.getByRole('button', { name: /Lock retrospective/ }).click();
+  await page.getByRole('button', { name: /Lock board/ }).click();
   await expect(page.locator('.badge')).toContainText('Locked');
   await expect(page.getByPlaceholder(/Type here/)).toHaveCount(0);
 });

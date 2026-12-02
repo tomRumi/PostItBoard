@@ -22,7 +22,8 @@ try { isSea = (createRequire(import.meta.url ?? __filename)('node:sea') as { isS
 const baseDir = isSea ? dirname(process.execPath) : process.cwd();
 const port = Number(arg('port') ?? process.env.PORT ?? 3000);
 const host = arg('host') ?? process.env.HOST ?? '0.0.0.0';
-const dataFile = resolve(arg('data') ?? process.env.POSTITONLINE_DB ?? join(baseDir, 'postitonline.db'));
+// --data wins; on hosting that provides a persistent DATA_DIR (SiteGround Node.js), the board file lives there.
+const dataFile = resolve(arg('data') ?? join(process.env.DATA_DIR ?? baseDir, 'postitboard.db'));
 mkdirSync(dirname(dataFile), { recursive: true });
 
 const store = new Store(dataFile);
@@ -149,7 +150,7 @@ process.on('SIGTERM', shutdown);
 
 await app.listen({ port, host });
 const urls = Object.values(networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4' && !i.internal).map((i) => `http://${i!.address}:${port}`);
-console.log(`PostItOnline is running.\n  This computer:  http://localhost:${port}\n${urls.map((u) => `  Participants:   ${u}`).join('\n')}\n  Data file:      ${dataFile}\nPress Ctrl+C to stop.`);
+console.log(`PostItBoard is running.\n  This computer:  http://localhost:${port}\n${urls.map((u) => `  Participants:   ${u}`).join('\n')}\n  Data file:      ${dataFile}\nPress Ctrl+C to stop.`);
 }
 
 main().catch((e) => {

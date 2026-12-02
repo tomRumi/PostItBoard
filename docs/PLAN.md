@@ -1,4 +1,4 @@
-# PostItOnline: Project plan
+# PostItBoard: Project plan
 
 ## Goal
 Reproduce retrotool.io's free feature set, **except templates**, as a self-hosted single executable for online training sessions that mimic in-person post-it and whiteboard work. Behaviour reference: [RETROTOOL-ASSESSMENT.md](RETROTOOL-ASSESSMENT.md).
@@ -48,7 +48,7 @@ Out: templates, accounts/login, and all of retrotool's paid features (images, ba
 
 ## Binaries
 - Build: `node` 22 LTS, `pnpm`, `git`, `postject`.
-- Run: `postitonline` / `postitonline.exe` only.
+- Run: `postitboard` / `postitboard.exe` only.
 
 ## Risks
 - `node:sqlite` is still experimental in Node 22. Fallback: `sql.js` (WASM).

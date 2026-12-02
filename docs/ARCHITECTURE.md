@@ -1,4 +1,4 @@
-# PostItOnline: Architecture
+# PostItBoard: Architecture
 
 ```mermaid
 flowchart LR
@@ -8,7 +8,7 @@ flowchart LR
     UI <--> Store
   end
 
-  subgraph Exe["postitonline executable (Node.js 22 SEA)"]
+  subgraph Exe["postitboard executable (Node.js 22 SEA)"]
     Static["Fastify<br/>embedded client assets + REST"]
     WS["WebSocket hub<br/>subscriptions per retro"]
     Methods["Method handlers<br/>createCard, publish, group,<br/>vote, setTimer, actionPoint…"]
@@ -52,5 +52,5 @@ Types are in [`shared/types.ts`](../shared/types.ts):
 - `scripts/build-sea.mjs`: packs server + client into one executable.
 
 ## Deployment
-- Training room / offline: run `postitonline` on one laptop; participants open `http://<laptop-ip>:3000`.
+- Training room / offline: run `postitboard` on one laptop; participants open `http://<laptop-ip>:3000`.
 - Hosted: run the same executable on a server behind a TLS reverse proxy.

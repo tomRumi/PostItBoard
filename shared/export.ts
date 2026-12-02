@@ -28,7 +28,7 @@ const date = (ms: number) => {
 function title(r: RetroView, o: ExportOptions, now: number) {
   const parts: string[] = [];
   if (o.creationDate) parts.push(date(r.createdAt));
-  parts.push(r.name || 'Retrospective');
+  parts.push(r.name || 'Untitled board');
   if (o.exportDate) parts.push(`exported at ${date(now)}`);
   return parts.join(' - ');
 }

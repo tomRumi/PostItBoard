@@ -34,7 +34,7 @@ export function Board({ retroId }: { retroId: string }) {
   const [activeCol, setActiveCol] = useState(0);
   const [editingName, setEditingName] = useState(false);
 
-  useEffect(() => { document.title = retro?.name ? `${retro.name} · PostItOnline` : 'PostItOnline'; }, [retro?.name]);
+  useEffect(() => { document.title = retro?.name ? `${retro.name} · PostItBoard` : 'PostItBoard'; }, [retro?.name]);
 
   const columns = useMemo(() => (retro ? [...retro.columns].sort((a, b) => a.position - b.position) : []), [retro]);
 
@@ -64,7 +64,7 @@ export function Board({ retroId }: { retroId: string }) {
           {status === 'offline' && <span className="badge warn">Reconnecting…</span>}
         </div>
         <Timer ctx={ctx} clockOffset={clockOffset} />
-        <div className="brand">PostItOnline</div>
+        <div className="brand">PostItBoard</div>
       </header>
       <nav className="toolbar">
         <MyName ctx={ctx} />

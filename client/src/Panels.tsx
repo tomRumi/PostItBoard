@@ -143,16 +143,16 @@ export function OptionsPanel({ ctx, onClose, singleColumn, setSingleColumn }: { 
       <button className="opt" disabled={!mod} onClick={() => confirm('Remove all votes from every card?') && call('resetVotes')}>✕ Remove all votes</button>
       <h4>Moderation settings</h4>
       <button className="opt" disabled={locked || retro.managers.length > 0} onClick={() => call('claim')}>
-        ★ {isManager ? 'You are the facilitator' : retro.managers.length ? 'Claimed by another facilitator' : 'Claim retrospective'}
+        ★ {isManager ? 'You are the facilitator' : retro.managers.length ? 'Claimed by another facilitator' : 'Claim board'}
       </button>
       <Toggle label="Disable moderation for others" checked={retro.moderationManagersOnly} disabled={!isManager || locked} onChange={(v) => call('setModerationManagersOnly', { value: v })} />
       <Toggle label="Ask users for readiness" checked={retro.readinessAsked} disabled={!mod} onChange={(v) => call('setReadinessAsked', { value: v })} />
       {retro.readinessAsked && <button className="opt" disabled={!mod} onClick={() => call('resetReadiness')}>↺ Reset readiness</button>}
       <h4>Danger zone</h4>
       {locked
-        ? <button className="opt" disabled={!canModerate} onClick={() => call('unlock')}>🔓 Unlock retrospective</button>
-        : <button className="opt" disabled={!mod} onClick={() => confirm('Lock the board? Nobody can change it until it is unlocked.') && call('lock')}>🔒 Lock retrospective</button>}
-      <button className="opt danger" disabled={!mod} onClick={() => confirm('Remove this board for everyone? This cannot be undone.') && call('removeRetro')}>🗑 Remove retrospective</button>
+        ? <button className="opt" disabled={!canModerate} onClick={() => call('unlock')}>🔓 Unlock board</button>
+        : <button className="opt" disabled={!mod} onClick={() => confirm('Lock the board? Nobody can change it until it is unlocked.') && call('lock')}>🔒 Lock board</button>}
+      <button className="opt danger" disabled={!mod} onClick={() => confirm('Remove this board for everyone? This cannot be undone.') && call('removeRetro')}>🗑 Remove board</button>
       {!canModerate && <p className="muted small">Only the facilitator can change these settings.</p>}
 
       {dialog === 'voting' && <VotingDialog ctx={ctx} onClose={() => setDialog(null)} />}

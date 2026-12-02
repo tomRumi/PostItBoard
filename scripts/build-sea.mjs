@@ -1,5 +1,5 @@
 // Packs dist/server.cjs + dist/client into ONE executable using Node.js Single Executable Applications.
-// Run `pnpm build` first. Produces dist/postitonline (or dist/postitonline.exe on Windows) for the current OS.
+// Run `pnpm build` first. Produces dist/postitboard (or dist/postitboard.exe on Windows) for the current OS.
 // Docs: https://nodejs.org/docs/latest-v22.x/api/single-executable-applications.html
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, readdirSync, statSync, writeFileSync, chmodSync, existsSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 
 const isWin = process.platform === 'win32';
 const isMac = process.platform === 'darwin';
-const out = join('dist', isWin ? 'postitonline.exe' : 'postitonline');
+const out = join('dist', isWin ? 'postitboard.exe' : 'postitboard');
 
 if (!existsSync('dist/server.cjs') || !existsSync('dist/client/index.html')) {
   console.error('Run `pnpm build` first.');

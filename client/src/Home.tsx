@@ -12,7 +12,7 @@ export function Home() {
   };
   return (
     <main className="home">
-      <h1>PostItOnline</h1>
+      <h1>PostItBoard</h1>
       <p>Post-its on a whiteboard, online. Create a board, share the link, and everyone joins without logging in.</p>
       <button className="primary big" onClick={create} disabled={busy}>{busy ? 'Creating…' : 'Create a new board'}</button>
     </main>

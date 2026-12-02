@@ -86,8 +86,8 @@ export class RetroRoom {
   /** Runs one method. Returns a value for the caller; throws MethodError on refusal. */
   call(user: string, m: string, a: Record<string, unknown>): unknown {
     const r = this.retro;
-    if (!r.participants[user]) fail('Join the retro first');
-    if (r.locked && m !== 'unlock') fail('This retrospective is locked');
+    if (!r.participants[user]) fail('Join the board first');
+    if (r.locked && m !== 'unlock') fail('This board is locked');
     if (!OPEN.has(m) && !this.canModerate(user)) fail('Only the facilitator can do this');
     const fn = (this as unknown as Record<string, (u: string, a: Record<string, unknown>) => unknown>)['m_' + m];
     if (typeof fn !== 'function') fail(`Unknown method ${m}`);
@@ -95,7 +95,7 @@ export class RetroRoom {
   }
 
   assertCanRemove(user: string) {
-    if (this.retro.locked) fail('This retrospective is locked');
+    if (this.retro.locked) fail('This board is locked');
     if (!this.canModerate(user)) fail('Only the facilitator can do this');
   }
 
@@ -108,11 +108,11 @@ export class RetroRoom {
   }
   m_setMyColor(u: string, a: Record<string, unknown>) { this.retro.participants[u].color = color(a.color); }
   m_claim(u: string) {
-    if (this.retro.managers.length && !this.retro.managers.includes(u)) fail('This retrospective is already claimed');
+    if (this.retro.managers.length && !this.retro.managers.includes(u)) fail('This board is already claimed');
     if (!this.retro.managers.includes(u)) this.retro.managers.push(u);
   }
   m_setModerationManagersOnly(u: string, a: Record<string, unknown>) {
-    if (!this.retro.managers.includes(u)) fail('Claim the retrospective first');
+    if (!this.retro.managers.includes(u)) fail('Claim the board first');
     this.retro.moderationManagersOnly = !!a.value;
   }
   m_setReadinessAsked(_u: string, a: Record<string, unknown>) { this.retro.readinessAsked = !!a.value; this.retro.readyUsers = []; }

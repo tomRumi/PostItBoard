@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 import { existsSync } from 'node:fs';
 
-const exe = process.platform === 'win32' ? 'dist\\postitonline.exe' : './dist/postitonline';
+const exe = process.platform === 'win32' ? 'dist\\postitboard.exe' : './dist/postitboard';
 const localChromium = '/opt/pw-browsers/chromium';
 
 export default defineConfig({

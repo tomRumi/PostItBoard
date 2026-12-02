@@ -36,7 +36,7 @@ Method: opened https://retrotool.io, https://retrotool.io/features and a free "p
 - **Column menu:** sort (Manual, Votes, Author, Color), change background (paid), delete column.
 - **Action point sort:** None, Created date, Due date, Assignee.
 
-## Free features (in scope for PostItOnline, except templates)
+## Free features (in scope for PostItBoard, except templates)
 - Create a retro with no login; unique shareable URL.
 - Templates: **excluded** (Tom, 2026-12-02). Blank board only.
 - Retro topic/name; add, rename, describe, reorder, delete columns; single-column view.

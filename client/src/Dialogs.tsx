@@ -16,7 +16,7 @@ function Modal({ title, onClose, children, className = '' }: { title: string; on
 }
 
 const LABELS: Record<keyof ExportOptions, string> = {
-  creationDate: 'Add retrospective creation date', exportDate: 'Add export date', columnDescriptions: 'Show column descriptions',
+  creationDate: 'Add board creation date', exportDate: 'Add export date', columnDescriptions: 'Show column descriptions',
   expandGroups: 'Expand groups', authorNames: 'Show author names', votes: 'Show votes',
 };
 
@@ -35,12 +35,12 @@ export function ExportDialog({ retro, onClose }: { retro: RetroView; onClose: ()
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
     const d = new Date(retro.createdAt).toISOString().slice(0, 10);
-    a.download = `${(retro.name || 'retrospective').replace(/[^\w-]+/g, '_')}-${d}.${format === 'markdown' ? 'md' : 'txt'}`;
+    a.download = `${(retro.name || 'board').replace(/[^\w-]+/g, '_')}-${d}.${format === 'markdown' ? 'md' : 'txt'}`;
     a.click();
     URL.revokeObjectURL(a.href);
   };
   return (
-    <Modal title="Export retrospective" onClose={onClose} className="wide">
+    <Modal title="Export board" onClose={onClose} className="wide">
       <p>Choose a markdown format</p>
       <div className="formats">
         <label className={format === 'markdown' ? 'sel' : ''}><input type="radio" name="fmt" checked={format === 'markdown'} onChange={() => setFormat('markdown')} />Simple markdown</label>
@@ -85,7 +85,7 @@ export function VotingDialog({ ctx, onClose }: { ctx: Ctx; onClose: () => void }
     <Modal title="Configure voting" onClose={onClose}>
       <label className="toggle"><input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} /><span />Secret voting (nobody sees others' votes until you turn it off)</label>
       <h4>Vote limits per participant</h4>
-      {field('perRetro', 'In the whole retrospective')}
+      {field('perRetro', 'In the whole board')}
       {field('perColumn', 'In a single column')}
       {field('perCard', 'On a single card')}
       <div className="modal-foot"><button className="link" onClick={onClose}>Cancel</button>

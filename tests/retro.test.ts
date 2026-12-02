@@ -103,9 +103,9 @@ describe('export', () => {
     room.call('a', 'createActionPoint', { content: 'Keep pairing' });
     room.retro.createdAt = new Date(2026, 11, 2).getTime();
     const md = exportMarkdown(room.view('a'), DEFAULT_EXPORT_OPTIONS);
-    expect(md).toBe('# 02/12/2026 - Retrospective\n\n\n## Went well\n* Adorable Jaguar: Pairing (+2)\n\n## Action points\n* Keep pairing\n');
+    expect(md).toBe('# 02/12/2026 - Untitled board\n\n\n## Went well\n* Adorable Jaguar: Pairing (+2)\n\n## Action points\n* Keep pairing\n');
     const cf = exportConfluence(room.view('a'), { ...DEFAULT_EXPORT_OPTIONS, columnDescriptions: true });
-    expect(cf).toContain('h1. 02/12/2026 \\- Retrospective');
+    expect(cf).toContain('h1. 02/12/2026 \\- Untitled board');
     expect(cf).toContain('||Went well||\n||(no column description)||\n|Adorable Jaguar: Pairing (+2)|');
   });
 });
