@@ -24,8 +24,26 @@ PostItOnline is a **clone of the free [retrotool.io](https://retrotool.io/) onli
 - Build: `node` 22 LTS, `pnpm`, `git`, `postject` (injects the app into the Node binary)
 - Run: only the `postitonline` executable. No Node, database server or internet needed.
 
+## Run it (training room or anywhere)
+1. Download the executable for your OS from the latest CI build (`postitonline`, `postitonline.exe`).
+2. Start it: `./postitonline` (options: `--port 3000`, `--host 0.0.0.0`, `--data ./postitonline.db`).
+3. Open the printed address, click **Create a new board**, and share the link (Share button).
+   Participants on the same network join with no login and get a funky name they can change.
+
+Boards are saved in `postitonline.db` next to the executable. No internet connection is needed.
+
+## Develop
+```bash
+pnpm install
+pnpm dev          # build client + server, run on http://localhost:3000
+pnpm dev:client   # optional: Vite hot reload on :5173 (proxies to :3000)
+pnpm test         # unit tests (Vitest)
+pnpm build && pnpm sea   # single executable for this OS -> dist/postitonline
+pnpm e2e          # browser tests (Playwright) against the executable
+```
+
 ## Status
-Planning.
+v1: the free retrotool.io feature set, without templates. v2 idea: a drawing board.
 
 ## License
 See [LICENSE](LICENSE). No retrotool.io code, branding or assets are used; only its behaviour is reproduced.

@@ -20,7 +20,7 @@ flowchart LR
     Static --> Export
   end
 
-  DB[("SQLite file<br/>retros, columns, cards,<br/>votes, action points")]
+  DB[("SQLite file<br/>one JSON document per board")]
 
   UI -- "HTTP: create/join retro, export" --> Static
   Store <-- "WebSocket: method calls + live updates" --> WS
@@ -29,18 +29,27 @@ flowchart LR
   Export --> DB
 ```
 
-## Realtime protocol (mirrors retrotool's DDP pattern)
-- Client → server: `{"t":"call","id":1,"m":"createCard","args":{...}}` → `{"t":"result","id":1}`
-- Client → server: `{"t":"sub","retroId":"..."}`; server pushes `added` / `changed` / `removed` per table.
-- Private cards are only sent to their author; hidden votes only to the voter until voting is revealed.
+## Realtime protocol (mirrors retrotool's DDP pattern, simplified)
+- Client → server: `{"t":"join","retroId","userId"}` once, then `{"t":"call","id":1,"m":"createCard","a":{...}}`.
+- Server → client: `{"t":"result","id":1,"ok":true}` or `ok:false` with an error message.
+- After every change the server pushes `{"t":"state","retro":{...}}`, the whole board as that user may see it:
+  private cards only reach their author; with secret voting, only your own votes are sent and totals are hidden.
+- `userId` is a random id kept in the browser's localStorage, so a refresh keeps your name and private cards.
 
-## Data model (SQLite)
-- `retro(id /* nanoid(21), used in URL */, name, hidden_voting, presentation_mode, require_names, readiness_asked, locked, moderation_owner_only, show_authors, authors_always_visible, authors_always_expanded, max_votes_retro, max_votes_column, max_votes_card, timer_running, timer_seconds, timer_started_at, created_at)`
-- `participant(id, retro_id, user_id, name /* adjective+animal, renamable */, is_anonymous, card_color, ready, is_manager, last_seen)`
-- `column(id, retro_id, name, description, position, sort_by_votes)`
-- `card(id, retro_id, column_id, author_id, text, color /* teal|green|yellow|orange|red|violet|blue */, is_private, published_at, position, group_id, type)`
-- `vote(card_id, user_id, count)`
-- `action_point(id, retro_id, content, assignee, due_date, completed, position)`
+## Data model
+Each board is one JSON document in SQLite (`retro(id, data, updated_at)`), written 300 ms after the last change.
+Types are in [`shared/types.ts`](../shared/types.ts):
+- `Retro`: name, createdAt, hiddenVoting, voteLimits {perRetro, perColumn, perCard}, cardCreators {show, alwaysVisible, alwaysExpanded}, managers, moderationManagersOnly, readinessAsked, readyUsers, locked, timer, participants, columns, cards, actionPoints, actionPointSort.
+- `Participant`: name (adjective + animal, renamable), default colour, online.
+- `Column`: name, description, position, sort (manual | votes | author | color).
+- `Card`: type (card | group), columnId, author, text (≤140 chars), colour (teal | green | yellow | orange | red | violet | blue), isPrivate, position, userVotes; a group holds `children` and carries the votes.
+- `ActionPoint`: content, assignee, dueDate, completed, position.
+
+## Code layout
+- `server/`: Fastify + WebSocket hub (`index.ts`), board rules (`retro.ts`), SQLite store (`store.ts`), embedded client files (`assets.ts`).
+- `client/`: React UI (board, columns, cards, panels, dialogs).
+- `shared/`: types, export (Markdown/Confluence), sorting, funky names.
+- `scripts/build-sea.mjs`: packs server + client into one executable.
 
 ## Deployment
 - Training room / offline: run `postitonline` on one laptop; participants open `http://<laptop-ip>:3000`.
