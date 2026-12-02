@@ -11,10 +11,13 @@ test('two participants share a board: private cards, publish, vote, group, expor
   await a.getByText("Click here to change this column's name").click();
   await a.getByPlaceholder('Column name').fill('Went well');
   await a.keyboard.press('Enter');
-  await a.getByRole('button', { name: /Participants/ }).click();
-  await a.getByTitle('Change your name').click();
-  await a.locator('.people input').fill('Trainer Tom');
+  // Our assigned name is the first toolbar item and can be changed right there.
+  await expect(a.locator('.toolbar > :first-child')).toHaveClass(/my-name/);
+  await a.locator('.toolbar .my-name').click();
+  await a.getByLabel('Your name').fill('Trainer Tom');
   await a.keyboard.press('Enter');
+  await expect(a.locator('.toolbar .my-name')).toContainText('Trainer Tom');
+  await a.getByRole('button', { name: /Participants/ }).click();
   await expect(a.locator('.people')).toContainText('Trainer Tom (you)');
 
   // Second participant joins via the link, no login, and gets a funky name.

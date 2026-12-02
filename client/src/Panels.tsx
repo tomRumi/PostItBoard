@@ -17,6 +17,24 @@ const Toggle = ({ label, checked, onChange, disabled }: { label: string; checked
   <label className={`toggle ${disabled ? 'disabled' : ''}`}><input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /><span />{label}</label>
 );
 
+/** Your own name, first in the toolbar: the funky name you were given, editable in place. */
+export function MyName({ ctx }: { ctx: Ctx }) {
+  const { retro, call, me } = ctx;
+  const [editing, setEditing] = useState(false);
+  const p = retro.participants[me];
+  if (!p) return null;
+  return editing ? (
+    <input autoFocus className="my-name-input" aria-label="Your name" defaultValue={p.name} maxLength={40}
+      onFocus={(e) => e.target.select()}
+      onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== p.name) call('rename', { name: v }); setEditing(false); }}
+      onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') setEditing(false); }} />
+  ) : (
+    <button className="my-name" title="Change your name" onClick={() => setEditing(true)}>
+      <span className={`dot c-${p.color}`} />{p.name} <span className="muted">✎</span>
+    </button>
+  );
+}
+
 export function ParticipantsPanel({ ctx, onClose }: { ctx: Ctx; onClose: () => void }) {
   const { retro, call, me, canModerate, locked } = ctx;
   const [editing, setEditing] = useState(false);

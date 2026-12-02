@@ -4,7 +4,7 @@ import type { Call } from './conn';
 import type { RetroView } from '../../shared/types';
 import { ColumnView } from './Column';
 import { Timer } from './Timer';
-import { ParticipantsPanel, ActionPointsPanel, OptionsPanel } from './Panels';
+import { ParticipantsPanel, ActionPointsPanel, OptionsPanel, MyName } from './Panels';
 import { ExportDialog, ShareDialog } from './Dialogs';
 
 export interface Toast { id: number; text: string; undo?: () => void }
@@ -67,6 +67,7 @@ export function Board({ retroId }: { retroId: string }) {
         <div className="brand">PostItOnline</div>
       </header>
       <nav className="toolbar">
+        <MyName ctx={ctx} />
         <button className={panel === 'participants' ? 'active' : ''} onClick={() => toggle('participants')}>👥 Participants <span className="count">{online}</span></button>
         <button className={panel === 'actions' ? 'active' : ''} onClick={() => toggle('actions')}>✔ Action points <span className="count">{retro.actionPoints.length}</span></button>
         <button onClick={() => setDialog('export')}>⬇ Export</button>

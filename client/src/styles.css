@@ -42,6 +42,8 @@ input, textarea, select { font: inherit; color: inherit; }
 .toolbar button.active { color: var(--accent); text-decoration: underline; }
 .toolbar .count { background: var(--danger); color: #fff; border-radius: 9px; font-size: .7rem; padding: 0 6px; margin-left: 2px; }
 .toolbar .ready { background: #f1f1f1; }
+.toolbar .my-name { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.toolbar .my-name-input { font: inherit; font-weight: 600; width: 14em; padding: 3px 6px; border: 1px solid var(--line); border-radius: 4px; }
 .toolbar .ready.on { background: var(--c-green); }
 .col-tabs { display: flex; gap: 4px; padding: 6px 16px; overflow-x: auto; }
 .col-tabs button { padding: 4px 10px; border-radius: 14px; background: #eee; white-space: nowrap; }
@@ -128,7 +130,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .people { list-style: none; padding: 0; margin: 0; }
 .people li { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
 .people li.offline { opacity: .5; }
-.people .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); flex: 0 0 auto; }
+.people .dot, .my-name .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); flex: 0 0 auto; }
 .pname { cursor: default; }
 .tag { margin-left: 6px; background: #eee; border-radius: 8px; padding: 0 6px; font-size: .7rem; }
 .tag.ok { background: var(--c-green); }
