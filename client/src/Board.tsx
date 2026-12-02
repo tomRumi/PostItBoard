@@ -6,6 +6,7 @@ import { ColumnView } from './Column';
 import { Timer } from './Timer';
 import { ParticipantsPanel, ActionPointsPanel, OptionsPanel, MyName } from './Panels';
 import { ExportDialog, ShareDialog } from './Dialogs';
+import { ThemeSwitch } from './theme';
 
 export interface Toast { id: number; text: string; undo?: () => void }
 
@@ -64,7 +65,7 @@ export function Board({ retroId }: { retroId: string }) {
           {status === 'offline' && <span className="badge warn">Reconnecting…</span>}
         </div>
         <Timer ctx={ctx} clockOffset={clockOffset} />
-        <div className="brand">PostItBoard</div>
+        <div className="brand"><ThemeSwitch />PostItBoard</div>
       </header>
       <nav className="toolbar">
         <MyName ctx={ctx} />

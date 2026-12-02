@@ -20,6 +20,16 @@ test('two participants share a board: private cards, publish, vote, group, expor
   await a.getByRole('button', { name: /Participants/ }).click();
   await expect(a.locator('.people')).toContainText('Trainer Tom (you)');
 
+  // The theme switch cycles auto -> light -> dark and is remembered.
+  await a.getByRole('button', { name: /Colour theme: auto/ }).click();
+  await expect(a.locator('html')).toHaveAttribute('data-theme', 'light');
+  await a.getByRole('button', { name: /Colour theme: light/ }).click();
+  await expect(a.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await a.reload();
+  await expect(a.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await a.getByRole('button', { name: /Colour theme: dark/ }).click();
+  await expect(a.locator('html')).not.toHaveAttribute('data-theme', /./);
+
   // Second participant joins via the link, no login, and gets a funky name.
   const b = await (await browser.newContext()).newPage();
   await b.goto(url);
