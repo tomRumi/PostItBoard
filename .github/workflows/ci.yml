@@ -26,6 +26,6 @@ jobs:
         run: npx playwright install --with-deps chromium && pnpm e2e --trace off
       - uses: actions/upload-artifact@v7
         with:
-          name: postitonline-${{ runner.os }}
-          path: dist/postitonline*
+          name: postitboard-${{ runner.os }}
+          path: dist/postitboard*
           if-no-files-found: error

@@ -42,6 +42,9 @@ pnpm build && pnpm sea   # single executable for this OS -> dist/postitboard
 pnpm e2e          # browser tests (Playwright) against the executable
 ```
 
+## Shipping a change
+Work on a branch and open a pull request. CI (typecheck, unit tests, build, executable, Playwright on Linux) runs on Linux, macOS and Windows. `main` only accepts a pull request whose three builds are green and up to date with `main`; nobody can push to it directly. Pull requests are set to auto-merge, so a green PR merges by itself, and SiteGround deploys `main` to https://board.tamaslab.hu within seconds.
+
 ## Status
 v1: the free retrotool.io feature set, without templates. v2 idea: a drawing board.
 
