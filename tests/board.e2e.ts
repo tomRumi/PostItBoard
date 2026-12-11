@@ -89,6 +89,29 @@ test('timer and lock', async ({ page }) => {
   await expect(page.getByPlaceholder(/Type here/)).toHaveCount(0);
 });
 
+test('private sections fold to a slim bar, remembered per board, keeping a half-typed card', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Create a new board' }).click();
+  const box = page.getByPlaceholder(/Type here/);
+  await box.fill('Kept private');
+  await box.press('Enter');
+  await expect(page.locator('.private-cards .card:not(.new)')).toHaveCount(1);
+  await box.fill('half-typed');
+
+  await page.getByRole('button', { name: /Hide private/ }).click();
+  await expect(page.locator('.private')).toHaveCount(0);
+  await expect(page.locator('.private-bar')).toHaveText('▸ Private · 1 · draft');
+  for (const theme of ['light', 'dark'] as const) {
+    await setTheme(page, theme);
+    await expect(page.locator('.private-bar')).toHaveText('▸ Private · 1'); // folded state survives a reload
+    expect(await contrastViolations(page), `folded, ${theme}`).toEqual([]);
+  }
+
+  await page.locator('.private-bar').click();
+  await expect(page.getByPlaceholder(/Type here/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /Hide private/ })).toBeVisible();
+});
+
 // Every text colour must meet WCAG AA contrast (axe checks the rendered page), in both themes.
 async function contrastViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();

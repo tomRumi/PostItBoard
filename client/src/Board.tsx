@@ -17,6 +17,9 @@ export interface Ctx {
   canModerate: boolean;
   locked: boolean;
   toast: (text: string, undo?: () => void) => void;
+  /** This browser's choice to fold every private section down to a slim bar. */
+  privateFolded: boolean;
+  setPrivateFolded: (folded: boolean) => void;
 }
 
 type Panel = null | 'participants' | 'actions' | 'options';
@@ -34,6 +37,7 @@ export function Board({ retroId }: { retroId: string }) {
   const [singleColumn, setSingleColumn] = useState(false);
   const [activeCol, setActiveCol] = useState(0);
   const [editingName, setEditingName] = useState(false);
+  const [privateFolded, setPrivateFolded] = usePrivateFolded(retroId);
 
   useEffect(() => { document.title = retro?.name ? `${retro.name} · PostItBoard` : 'PostItBoard'; }, [retro?.name]);
 
@@ -45,7 +49,7 @@ export function Board({ retroId }: { retroId: string }) {
 
   const me = retro.me;
   const canModerate = !retro.moderationManagersOnly || retro.managers.length === 0 || retro.managers.includes(me);
-  const ctx: Ctx = { retro, call, me, canModerate, locked: retro.locked, toast };
+  const ctx: Ctx = { retro, call, me, canModerate, locked: retro.locked, toast, privateFolded, setPrivateFolded };
   const shown = singleColumn ? columns.slice(Math.min(activeCol, columns.length - 1), Math.min(activeCol, columns.length - 1) + 1) : columns;
   const online = Object.values(retro.participants).filter((p) => p.online).length;
   const toggle = (p: Panel) => setPanel((cur) => (cur === p ? null : p));
@@ -74,6 +78,9 @@ export function Board({ retroId }: { retroId: string }) {
         <button onClick={() => setDialog('export')}>⬇ Export</button>
         <button onClick={() => setDialog('share')}>🔗 Share</button>
         <button className={panel === 'options' ? 'active' : ''} onClick={() => toggle('options')}>⚙ Options</button>
+        <button onClick={() => setPrivateFolded(!privateFolded)}>
+          {privateFolded ? '▸ Show private' : '▾ Hide private'}
+        </button>
         {retro.readinessAsked && (
           <button className={retro.readyUsers.includes(me) ? 'ready on' : 'ready'} onClick={() => call('toggleReady')}>
             {retro.readyUsers.includes(me) ? "✋ I'm ready" : '✋ Mark me ready'} ({retro.readyUsers.length}/{online})
@@ -112,6 +119,17 @@ export function Board({ retroId }: { retroId: string }) {
       </div>
     </div>
   );
+}
+
+/** Folded private sections, remembered per board in this browser only. */
+function usePrivateFolded(retroId: string): [boolean, (folded: boolean) => void] {
+  const key = `postitboard.privateFolded.${retroId}`;
+  const [folded, setFolded] = useState(() => { try { return localStorage.getItem(key) === '1'; } catch { return false; } });
+  const set = (f: boolean) => {
+    setFolded(f);
+    try { if (f) localStorage.setItem(key, '1'); else localStorage.removeItem(key); } catch { /* storage unavailable: keep it for this visit */ }
+  };
+  return [folded, set];
 }
 
 function Message({ title, text }: { title: string; text: string }) {
