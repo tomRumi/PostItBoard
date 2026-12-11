@@ -72,7 +72,7 @@ export function ColumnView({ ctx, column }: { ctx: Ctx; column: Column }) {
 }
 
 function PrivateSection({ ctx, column, cards }: { ctx: Ctx; column: Column; cards: Card[] }) {
-  const { call, me, retro, locked } = ctx;
+  const { call, me, retro, locked, privateFolded, setPrivateFolded } = ctx;
   const [text, setText] = useState('');
   const [color, setColor] = useState<string | null>(null);
   const myColor = (color ?? retro.participants[me]?.color ?? 'green');
@@ -82,6 +82,12 @@ function PrivateSection({ ctx, column, cards }: { ctx: Ctx; column: Column; card
     setText(''); // clear at once so fast typists can start the next card
     try { await call('createCard', { columnId: column.id, text: t.slice(0, CARD_MAX_LENGTH), color: myColor }); } catch { setText((cur) => cur || t); }
   };
+  // Folded, the section stays mounted so a half-typed card survives; only the bar shows.
+  if (privateFolded) return (
+    <button className="private-bar" onClick={() => setPrivateFolded(false)} title="Show private sections">
+      ▸ Private · {cards.length}{text.trim() ? ' · draft' : ''}
+    </button>
+  );
   return (
     <div className="private">
       <div className="private-head">
